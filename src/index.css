@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* KB Financial Group Custom Fonts */
+@font-face {
+  font-family: 'KBFG';
+  src: url('/fonts/KBFGText-Light.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KBFG';
+  src: url('/fonts/KBFGText-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* KB Design System - Senior Friendly with 1.2x larger fonts */
+@layer base {
+  :root {
+    /* KB Brand Colors - HSL */
+    --kb-yellow: 45 100% 50%;
+    --kb-yellow-light: 45 100% 95%;
+    --kb-yellow-hover: 45 100% 45%;
+    
+    --kb-beige: 40 33% 96%;
+    --kb-beige-dark: 40 20% 90%;
+    
+    --kb-navy: 210 30% 17%;
+    --kb-navy-light: 210 20% 35%;
+    
+    --kb-gray: 0 0% 60%;
+    --kb-gray-light: 0 0% 85%;
+    --kb-gray-dark: 0 0% 40%;
+
+    /* Semantic Tokens */
+    --background: 0 0% 100%;
+    --foreground: 210 30% 17%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 30% 17%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 30% 17%;
+
+    --primary: 45 100% 50%;
+    --primary-foreground: 210 30% 17%;
+
+    --secondary: 40 33% 96%;
+    --secondary-foreground: 210 30% 17%;
+
+    --muted: 40 20% 90%;
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 45 100% 95%;
+    --accent-foreground: 210 30% 17%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 85%;
+    --input: 0 0% 85%;
+    --ring: 45 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Senior-friendly base font size (1.2x larger) */
+    font-size: 19.2px;
+  }
+
+  .dark {
+    --background: 210 30% 10%;
+    --foreground: 0 0% 95%;
+
+    --card: 210 30% 15%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 210 30% 15%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 45 100% 50%;
+    --primary-foreground: 210 30% 17%;
+
+    --secondary: 210 25% 20%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 210 25% 25%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 45 100% 20%;
+    --accent-foreground: 0 0% 95%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 210 25% 25%;
+    --input: 210 25% 25%;
+    --ring: 45 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'KBFG', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'KBFG', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 500;
+  }
+}
+
+@layer utilities {
+  .text-kb-yellow {
+    color: hsl(var(--kb-yellow));
+  }
+  
+  .bg-kb-yellow {
+    background-color: hsl(var(--kb-yellow));
+  }
+  
+  .bg-kb-beige {
+    background-color: hsl(var(--kb-beige));
+  }
+  
+  .text-kb-navy {
+    color: hsl(var(--kb-navy));
+  }
+  
+  .border-kb-yellow {
+    border-color: hsl(var(--kb-yellow));
+  }
+
+  /* Scroll Animation Classes */
+  .scroll-animate.animate-in {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+}
